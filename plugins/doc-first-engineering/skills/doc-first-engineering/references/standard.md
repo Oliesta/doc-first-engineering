@@ -2,6 +2,8 @@
 
 **Version 1.1** · **October 2026**
 
+**Author:** Oliesta, Technical Lead (ex-FAANG)
+
 *Humans, LLMs and the future of software work: principles, roles and documentation standards.*
 
 ---
