@@ -1,6 +1,6 @@
 # Doc-First Engineering Standard
 
-**Version 1.2** · **November 2026**
+**Version 1.3** · **December 2026**
 
 **Author:** Oliesta, Technical Lead (ex-FAANG)
 
@@ -8,13 +8,14 @@
 
 ---
 
-## Version History
+## Change History
 
-| Version | Date | Summary |
-|---|---|---|
-| 0.1 | September 2026 | Initial draft. |
-| 1.1 | October 2026 | Consolidated. Adds infrastructure layout and Terraform rules, hyperlinking, proactive runbooks, environment guides and two new templates. Aligns normative language and removes duplicated rules. |
-| 1.2 | November 2026 | Accepted API documentation describes only the active contract. Adds the decision register and operations evidence, and says where history, evidence, open decisions and delivery progress belong. |
+| Date | Change |
+|---|---|
+| 2026-12-23 | Changelogs use dated entries, one per pull request or commit, with no version or sequence numbers (Section 6). |
+| 2026-11-08 | Accepted API documentation describes only the active contract. Adds the decision register and operations evidence, and says where history, evidence, open decisions and delivery progress belong. |
+| 2026-10-21 | Consolidated. Adds infrastructure layout and Terraform rules, hyperlinking, proactive runbooks, environment guides and two new templates. Aligns normative language and removes duplicated rules. |
+| 2026-09 | Initial draft. |
 
 ---
 
@@ -212,9 +213,31 @@ Every system SHOULD maintain the following documents. Small systems MAY merge th
 | Environment Guides | One per environment: accounts, regions, profiles, contexts, resource names | Operator / Platform Owner | Any environment change |
 | Runbook | Known failure modes, procedures, diagnostic commands | Operator | Before go-live, after incidents and near misses |
 | Operations Evidence | Test runs, validation output, screenshots and other proof, dated and linked from where they are cited | Operator / Tester | When evidence is produced |
-| Changelog | What changed, when, and which documents it touched | Everyone | Every change |
+| Changelog | Dated entries, one per pull request or commit: what changed and which documents it touched | Everyone | Every change |
 
 The Operations Standard says **what** must happen. The Runbook says **how**. Environment Guides hold the **facts** both depend on.
+
+### Changelog Rules
+
+The changelog is an overview of changes by date. Several people may add entries at the same time, so it MUST NOT depend on numbering.
+
+- Write one entry per merged pull request, or per commit where work does not go through pull requests.
+- Group entries under a date heading in ISO format (`## YYYY-MM-DD`), using the date the change is merged, in UTC. Newest dates first.
+- Headings and entries MUST NOT carry version or sequence numbers. Numbers collide when two people add entries in parallel. Dates do not.
+- Each entry is one line: what changed, then the pull request number or commit reference where there is one.
+- Write the entry in the same change it describes.
+- Release versions, where a project has them, live in tags and package manifests, not in the changelog.
+
+```md
+# Changelog
+
+## 2026-12-23
+- Changelog entries are dated per pull request or commit. (#42)
+- Fix a broken link in the runbook. (#41)
+
+## 2026-12-18
+- Add the decision register. (#39)
+```
 
 ---
 
@@ -545,7 +568,7 @@ Every change, from a new feature to a one-line fix or a Terraform variable, foll
 2. **Decide.** If the change involves a real choice, a human records it in an ADR or confirms an existing ADR still holds.
 3. **Generate.** The LLM implements the change using the documentation as context and following the standards.
 4. **Verify.** Tests and validation run. The LLM checks the change against the documentation. A human reviews it (Section 14).
-5. **Reconcile.** Any gap found is fixed in the documentation or the implementation. Links and the changelog are updated, and the change is merged.
+5. **Reconcile.** Any gap found is fixed in the documentation or the implementation. Links are updated, a dated changelog entry is added (Section 6), and the change is merged.
 
 ### The Rule
 
@@ -685,6 +708,7 @@ Generated code and infrastructure are reviewed as if written by a capable, fast 
 
 - **Intent.** Does the change do what the updated documentation says, and only that?
 - **Documentation.** Is it updated, or is "no doc impact" justified?
+- **Changelog.** Is there a one-line entry under the merge date, with no version or sequence number?
 - **Rules.** Are affected Rule IDs covered by tests or validation?
 - **Boundaries.** Does code stay within its domain and layer? Does infrastructure stay within its module?
 - **Standards.** Naming, error handling, logging, Terraform conventions.
@@ -773,6 +797,8 @@ Teams adopt this standard in stages. Each level builds on the previous one.
 **Acceptance Criteria.** Conditions a change must meet to be considered done.
 
 **Active Contract.** What an accepted API promises today: endpoints, inputs, outputs, errors and rules. Nothing about how or when it was built.
+
+**Changelog.** The dated overview of changes: one entry per pull request or commit, grouped by merge date, newest first.
 
 **Decision Register.** The list of open decisions, each with an owner and a due date. A decided entry links to its ADR.
 
@@ -900,6 +926,9 @@ ADR-NNN still holds | New ADR-NNN
 ## Links
 - Updated: Yes | Not applicable
 
+## Changelog Entry
+- <one line, added under ## YYYY-MM-DD>
+
 ## Verification
 - Tests or validation: <names>
 - Reviewer: <name>
@@ -1017,6 +1046,6 @@ One per environment, in `docs/operations/environments/<environment>.md`.
 
 ---
 
-*End of standard. Version 1.2.*
+*End of standard. Version 1.3.*
 
 *Doc-First Engineering Standard by Oliesta, https://github.com/Oliesta/doc-first-engineering, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*

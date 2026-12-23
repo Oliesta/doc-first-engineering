@@ -19,7 +19,7 @@
 <meta name="twitter:description" content="The Doc-First Engineering Standard: when LLMs write the code, documentation becomes the source of truth. Principles, roles, ADRs, runbooks, traceability and templates, plus a Claude skill that applies them. By Oliesta.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232F5BEA'/%3E%3Crect x='7' y='8' width='18' height='3' rx='1.5' fill='white'/%3E%3Crect x='7' y='14.5' width='14' height='3' rx='1.5' fill='white' opacity='.8'/%3E%3Crect x='7' y='21' width='10' height='3' rx='1.5' fill='white' opacity='.6'/%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Doc-First Engineering Standard", "alternativeHeadline": "Humans, LLMs and the future of software work: principles, roles and documentation standards.", "description": "The Doc-First Engineering Standard: when LLMs write the code, documentation becomes the source of truth. Principles, roles, ADRs, runbooks, traceability and templates, plus a Claude skill that applies them. By Oliesta.", "version": "1.2", "datePublished": "2026-10-21", "dateModified": "2026-11-28", "inLanguage": "en", "url": "https://oliesta.github.io/doc-first-engineering/", "license": "https://creativecommons.org/licenses/by/4.0/", "author": {"@type": "Person", "name": "Oliesta", "jobTitle": "Technical Lead", "url": "https://github.com/Oliesta"}, "isBasedOn": "https://github.com/Oliesta/doc-first-engineering", "keywords": "doc-first engineering, documentation as source of truth, LLM software development, AI-assisted development, architecture decision records, ADR, runbooks, docs as code, spec-driven development, Claude skill, Claude Code plugin"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Doc-First Engineering Standard", "alternativeHeadline": "Humans, LLMs and the future of software work: principles, roles and documentation standards.", "description": "The Doc-First Engineering Standard: when LLMs write the code, documentation becomes the source of truth. Principles, roles, ADRs, runbooks, traceability and templates, plus a Claude skill that applies them. By Oliesta.", "version": "1.3", "datePublished": "2026-10-21", "dateModified": "2026-12-23", "inLanguage": "en", "url": "https://oliesta.github.io/doc-first-engineering/", "license": "https://creativecommons.org/licenses/by/4.0/", "author": {"@type": "Person", "name": "Oliesta", "jobTitle": "Technical Lead", "url": "https://github.com/Oliesta"}, "isBasedOn": "https://github.com/Oliesta/doc-first-engineering", "keywords": "doc-first engineering, documentation as source of truth, LLM software development, AI-assisted development, architecture decision records, ADR, runbooks, docs as code, spec-driven development, Claude skill, Claude Code plugin"}</script>
 <style>
 :root {
   --bg: #ffffff; --bg-soft: #f5f7fb; --ink: #1b1f2a; --muted: #5b6475; --line: #dde2ec;
@@ -118,14 +118,14 @@ footer { border-top: 1px solid var(--line); background: var(--bg-soft); }
 <header class="hero">
   <div class="hero-inner">
     <div>
-      <p class="eyebrow">Standard · Version 1.2 · November 2026</p>
+      <p class="eyebrow">Standard · Version 1.3 · December 2026</p>
       <h1>Doc-First Engineering</h1>
       <p class="tag">Documentation is the source of truth. LLMs write the code. Humans own the decisions.</p>
       <p class="byline"><strong>Oliesta</strong><span>Technical Lead (ex-FAANG)</span></p>
       <div class="actions">
         <a class="btn primary" href="#section-01-purpose-and-scope">Read the standard</a>
         <a class="btn" href="#install">Install the Claude skill</a>
-        <a class="btn" href="Doc_First_Engineering_Standard_v1.2.pdf">PDF</a>
+        <a class="btn" href="Doc_First_Engineering_Standard_v1.3.pdf">PDF</a>
         <a class="btn" href="https://github.com/Oliesta/doc-first-engineering">GitHub</a>
       </div>
     </div>
@@ -163,7 +163,7 @@ footer { border-top: 1px solid var(--line); background: var(--bg-soft); }
     <details open>
       <summary>Contents</summary>
       <ol>
-<li><a href="#version-history"><span class="num"></span>Version History</a></li>
+<li><a href="#change-history"><span class="num"></span>Change History</a></li>
 <li><a href="#section-01-purpose-and-scope"><span class="num">01</span>Purpose and Scope</a></li>
 <li><a href="#section-02-the-abstraction-ladder"><span class="num">02</span>The Abstraction Ladder</a></li>
 <li><a href="#section-03-core-thesis"><span class="num">03</span>Core Thesis</a></li>
@@ -192,30 +192,30 @@ footer { border-top: 1px solid var(--line); background: var(--bg-soft); }
     </details>
   </nav>
   <main>
-<h2 id="version-history">Version History</h2>
+<h2 id="change-history">Change History</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr class="header">
-<th>Version</th>
 <th>Date</th>
-<th>Summary</th>
+<th>Change</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>0.1</td>
-<td>September 2026</td>
-<td>Initial draft.</td>
+<td>2026-12-23</td>
+<td>Changelogs use dated entries, one per pull request or commit, with no version or sequence numbers (Section 6).</td>
 </tr>
 <tr class="even">
-<td>1.1</td>
-<td>October 2026</td>
-<td>Consolidated. Adds infrastructure layout and Terraform rules, hyperlinking, proactive runbooks, environment guides and two new templates. Aligns normative language and removes duplicated rules.</td>
+<td>2026-11-08</td>
+<td>Accepted API documentation describes only the active contract. Adds the decision register and operations evidence, and says where history, evidence, open decisions and delivery progress belong.</td>
 </tr>
 <tr class="odd">
-<td>1.2</td>
-<td>November 2026</td>
-<td>Accepted API documentation describes only the active contract. Adds the decision register and operations evidence, and says where history, evidence, open decisions and delivery progress belong.</td>
+<td>2026-10-21</td>
+<td>Consolidated. Adds infrastructure layout and Terraform rules, hyperlinking, proactive runbooks, environment guides and two new templates. Aligns normative language and removes duplicated rules.</td>
+</tr>
+<tr class="even">
+<td>2026-09</td>
+<td>Initial draft.</td>
 </tr>
 </tbody>
 </table></div>
@@ -487,13 +487,31 @@ Test or Validation</code></pre>
 </tr>
 <tr class="even">
 <td>Changelog</td>
-<td>What changed, when, and which documents it touched</td>
+<td>Dated entries, one per pull request or commit: what changed and which documents it touched</td>
 <td>Everyone</td>
 <td>Every change</td>
 </tr>
 </tbody>
 </table></div>
 <p>The Operations Standard says <strong>what</strong> must happen. The Runbook says <strong>how</strong>. Environment Guides hold the <strong>facts</strong> both depend on.</p>
+<h3 id="changelog-rules">Changelog Rules</h3>
+<p>The changelog is an overview of changes by date. Several people may add entries at the same time, so it MUST NOT depend on numbering.</p>
+<ul>
+<li>Write one entry per merged pull request, or per commit where work does not go through pull requests.</li>
+<li>Group entries under a date heading in ISO format (<code>## YYYY-MM-DD</code>), using the date the change is merged, in UTC. Newest dates first.</li>
+<li>Headings and entries MUST NOT carry version or sequence numbers. Numbers collide when two people add entries in parallel. Dates do not.</li>
+<li>Each entry is one line: what changed, then the pull request number or commit reference where there is one.</li>
+<li>Write the entry in the same change it describes.</li>
+<li>Release versions, where a project has them, live in tags and package manifests, not in the changelog.</li>
+</ul>
+<pre class="md"><code># Changelog
+
+## 2026-12-23
+- Changelog entries are dated per pull request or commit. (#42)
+- Fix a broken link in the runbook. (#41)
+
+## 2026-12-18
+- Add the decision register. (#39)</code></pre>
 
 <h2 id="section-07-repository-layout"><span class="kicker">Section 07</span>Repository Layout</h2>
 <p>Documentation lives in the same repository as code and infrastructure, is versioned with it, and changes in the same commit. It is organised by audience, so each reader finds their material in one place.</p>
@@ -830,7 +848,7 @@ Operations Standard and Runbook</code></pre>
 <li><strong>Decide.</strong> If the change involves a real choice, a human records it in an ADR or confirms an existing ADR still holds.</li>
 <li><strong>Generate.</strong> The LLM implements the change using the documentation as context and following the standards.</li>
 <li><strong>Verify.</strong> Tests and validation run. The LLM checks the change against the documentation. A human reviews it (Section 14).</li>
-<li><strong>Reconcile.</strong> Any gap found is fixed in the documentation or the implementation. Links and the changelog are updated, and the change is merged.</li>
+<li><strong>Reconcile.</strong> Any gap found is fixed in the documentation or the implementation. Links are updated, a dated changelog entry is added (Section 6), and the change is merged.</li>
 </ol>
 <h3 id="the-rule">The Rule</h3>
 <blockquote>
@@ -974,6 +992,7 @@ kubectl --context sit -n app \
 <ul>
 <li><strong>Intent.</strong> Does the change do what the updated documentation says, and only that?</li>
 <li><strong>Documentation.</strong> Is it updated, or is "no doc impact" justified?</li>
+<li><strong>Changelog.</strong> Is there a one-line entry under the merge date, with no version or sequence number?</li>
 <li><strong>Rules.</strong> Are affected Rule IDs covered by tests or validation?</li>
 <li><strong>Boundaries.</strong> Does code stay within its domain and layer? Does infrastructure stay within its module?</li>
 <li><strong>Standards.</strong> Naming, error handling, logging, Terraform conventions.</li>
@@ -1130,6 +1149,7 @@ kubectl --context sit -n app \
 <p><strong>ADR.</strong> Architecture Decision Record: a short document recording one decision, its alternatives and consequences.</p>
 <p><strong>Acceptance Criteria.</strong> Conditions a change must meet to be considered done.</p>
 <p><strong>Active Contract.</strong> What an accepted API promises today: endpoints, inputs, outputs, errors and rules. Nothing about how or when it was built.</p>
+<p><strong>Changelog.</strong> The dated overview of changes: one entry per pull request or commit, grouped by merge date, newest first.</p>
 <p><strong>Decision Register.</strong> The list of open decisions, each with an owner and a due date. A decided entry links to its ADR.</p>
 <p><strong>Doc-First.</strong> Documentation is updated before or with code, and is the source of truth.</p>
 <p><strong>Drift.</strong> Documentation and implementation no longer describe the same behaviour.</p>
@@ -1226,6 +1246,9 @@ ADR-NNN still holds | New ADR-NNN
 
 ## Links
 - Updated: Yes | Not applicable
+
+## Changelog Entry
+- &lt;one line, added under ## YYYY-MM-DD&gt;
 
 ## Verification
 - Tests or validation: &lt;names&gt;
@@ -1324,7 +1347,7 @@ Environments: &lt;all, or list&gt;
 - [Terraform Environment](&lt;relative path&gt;)
 - [Runbook](&lt;relative path&gt;)</code></pre>
 
-<p><em>End of standard. Version 1.2.</em></p>
+<p><em>End of standard. Version 1.3.</em></p>
 <p><em>Doc-First Engineering Standard by Oliesta, <a href="https://github.com/Oliesta/doc-first-engineering">https://github.com/Oliesta/doc-first-engineering</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</em></p>
 
   </main>
@@ -1332,7 +1355,7 @@ Environments: &lt;all, or list&gt;
 
 <footer>
   <div class="footer-inner">
-    <p>Doc-First Engineering Standard, Version 1.2, by Oliesta, Technical Lead (ex-FAANG).</p>
+    <p>Doc-First Engineering Standard, Version 1.3, by Oliesta, Technical Lead (ex-FAANG).</p>
     <p>The standard is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The Claude skill is <a href="https://github.com/Oliesta/doc-first-engineering/blob/main/LICENSE">MIT</a>. Source on <a href="https://github.com/Oliesta/doc-first-engineering">GitHub</a>.</p>
   </div>
 </footer>

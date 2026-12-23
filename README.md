@@ -17,9 +17,9 @@ Every layer of software has moved humans further from the machine: binary, assem
 | Path | What it is |
 |---|---|
 | [`plugins/doc-first-engineering/skills/doc-first-engineering/SKILL.md`](plugins/doc-first-engineering/skills/doc-first-engineering/SKILL.md) | The skill: how Claude applies the standard |
-| [`plugins/doc-first-engineering/skills/doc-first-engineering/references/standard.md`](plugins/doc-first-engineering/skills/doc-first-engineering/references/standard.md) | The full standard, Version 1.2 |
+| [`plugins/doc-first-engineering/skills/doc-first-engineering/references/standard.md`](plugins/doc-first-engineering/skills/doc-first-engineering/references/standard.md) | The full standard, Version 1.3 |
 | [`docs/index.html`](docs/index.html) | The standard as a website, served by GitHub Pages and built from the Markdown |
-| [`docs/Doc_First_Engineering_Standard_v1.2.pdf`](docs/Doc_First_Engineering_Standard_v1.2.pdf) | The standard as a phone-friendly PDF |
+| [`docs/Doc_First_Engineering_Standard_v1.3.pdf`](docs/Doc_First_Engineering_Standard_v1.3.pdf) | The standard as a phone-friendly PDF, built from the Markdown |
 | [`dist/doc-first-engineering.zip`](dist/doc-first-engineering.zip) | The skill packaged for upload to the Claude app |
 | [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) | Lets Claude Code install the skill as a plugin |
 
@@ -87,7 +87,7 @@ Download [`dist/doc-first-engineering.zip`](dist/doc-first-engineering.zip), the
 
 **Adoption levels:** Documented, Decided, Doc-Led, Traceable, Source of Truth. Most teams reach Doc-Led quickly.
 
-Read the [full standard](plugins/doc-first-engineering/skills/doc-first-engineering/references/standard.md) or the [PDF](docs/Doc_First_Engineering_Standard_v1.2.pdf).
+Read the [full standard](plugins/doc-first-engineering/skills/doc-first-engineering/references/standard.md) or the [PDF](docs/Doc_First_Engineering_Standard_v1.3.pdf).
 
 ## About the Author
 
@@ -99,8 +99,9 @@ Issues and pull requests are welcome. This repository follows its own standard:
 
 - Change the standard first, then the skill.
 - Describe each change with the Change Description template (Appendix C of the standard).
-- After changing the standard, run `python3 scripts/build-site.py` to rebuild the website.
-- After changing the skill, run `scripts/build-skill-zip.sh` and update [`CHANGELOG.md`](CHANGELOG.md).
+- After changing the standard, run `python3 scripts/build-site.py` and `python3 scripts/build-pdf.py` to rebuild the website and the PDF.
+- After changing the skill, run `scripts/build-skill-zip.sh`.
+- Add a one-line entry to [`CHANGELOG.md`](CHANGELOG.md) under today's date (UTC), one per commit or pull request, with no version numbers.
 
 ## License
 

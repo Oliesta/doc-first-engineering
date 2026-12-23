@@ -1,26 +1,26 @@
 # Changelog
 
-## Website (November 2026)
+Dated entries, one per commit or pull request, grouped by merge date (UTC), newest first. No version or sequence numbers: see the Changelog Rules in Section 6 of the [standard](plugins/doc-first-engineering/skills/doc-first-engineering/references/standard.md).
 
-- The standard is published as a website at https://oliesta.github.io/doc-first-engineering/, built from the Markdown by `scripts/build-site.py`, with a sitemap and search metadata.
+## 2026-12-23
 
-## 1.2.0 (November 2026)
+- Changelog entries are dated, one per pull request or commit, with no version or sequence numbers. Standard 1.3 adds the Changelog Rules, a changelog check in the review standard, a Changelog Entry field in the change description template, and a glossary entry. The skill, website and PDF follow, and `scripts/build-pdf.py` rebuilds the PDF from the Markdown.
 
-- Standard Version 1.2: once an API capability is implemented and accepted, its API documentation describes only the active contract, with no implementation status, delivery history, transient test results or outstanding-work commentary.
-- Historical changes go to the changelog, evidence to `docs/operations/evidence/`, open decisions to the new decision register, and delivery progress to the delivery tracker.
-- Decision register and operations evidence added to the documentation set, repository layout, ADR standard, review checklist and glossary.
-- Skill updated to apply and review the rule.
+## 2026-11-28
 
-## 1.1.1 (October 2026)
+- Add Google Search Console verification for the website.
 
-- Author attribution: Oliesta, Technical Lead (ex-FAANG), in the README, standard, PDF, licenses and plugin manifests.
+## 2026-11-27
 
-## 1.1.0 (October 2026)
+- Publish the standard as a website at https://oliesta.github.io/doc-first-engineering/, built from the Markdown by `scripts/build-site.py`, with a sitemap and search metadata.
 
-- First public release.
-- Standard consolidated to Version 1.1: infrastructure layout and Terraform rules, hyperlinking, proactive runbooks, environment guides, failure mode and environment guide templates.
-- Skill packaged as a Claude Code plugin and as an uploadable skill zip.
+## 2026-11-08
 
-## 0.1 (September 2026)
+- Skill: keep the traceability note with the linking rules.
+- Standard 1.2: once an API capability is implemented and accepted, its API documentation describes only the active contract. Historical changes go to the changelog, evidence to `docs/operations/evidence/`, open decisions to the new decision register, and delivery progress to the delivery tracker. The documentation set, repository layout, ADR standard, review checklist, glossary and skill are updated to match.
 
-- Initial draft of the standard.
+## 2026-10-21
+
+- Add author attribution in the README, standard, PDF, licenses and plugin manifests.
+- Use the standard MIT license text so GitHub detects the license.
+- First public release: the standard (Markdown and PDF) consolidated to Version 1.1, the skill, a Claude Code plugin marketplace and an uploadable skill zip.

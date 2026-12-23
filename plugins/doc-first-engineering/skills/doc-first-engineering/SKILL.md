@@ -23,7 +23,7 @@ Follow the five steps in order, even for a one-line fix:
 2. **Decide.** If the change is a real choice between alternatives, or affects architecture, security, availability, cost, networking or operational ownership, draft an ADR or name the existing ADR that still holds. Check the ADR's Review Trigger before contradicting it.
 3. **Generate.** Implement following the docs and standards.
 4. **Verify.** Add or update tests or validation. Name tests after Rule IDs where possible. Check the change against the docs.
-5. **Reconcile.** Fix any gap in docs or code, update links and `docs/CHANGELOG.md`.
+5. **Reconcile.** Fix any gap in docs or code, update links, and add a changelog entry (see Changelog below).
 
 Every change MUST include a doc update, or the explicit line: `No doc impact, because <reason>`. Write a change description using the Change Description template.
 
@@ -60,6 +60,16 @@ Once an API capability is implemented and accepted, its API documentation MUST d
 - Delivery progress: the delivery tracker, such as Jira.
 
 When editing or reviewing accepted API docs, remove or relocate sentences with "currently", "not yet", "TODO", "in progress", "will be added", "as of", "was changed", "passed on", sprint names or ticket numbers.
+
+### Changelog
+
+The changelog is a dated overview, so several people can add to it at once without collisions:
+
+- One entry per merged pull request, or per commit where there is no pull request.
+- Group entries under `## YYYY-MM-DD` (merge date, UTC), newest first.
+- Never put version or sequence numbers in changelog headings or entries. Release versions belong in tags and package manifests.
+- One line per entry: what changed, then the pull request number or commit reference if there is one.
+- Add the entry in the same change it describes.
 
 ## Debugging and incidents
 
@@ -190,6 +200,8 @@ ADR-NNN still holds | New ADR-NNN
 ## Environments Affected
 ## Links Updated
 Yes | Not applicable
+## Changelog Entry
+- <one line, under ## YYYY-MM-DD>
 ## Verification
 - Tests or validation:
 - Reviewer:  Second reviewer (if required):
